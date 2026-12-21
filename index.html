@@ -512,6 +512,6 @@ if(location.hash!=='#intro'&&isOpen('intro')&&!ls.get('introSeen'))showIntro();
 const ro=new ResizeObserver(()=>{if(D[day])drawMap();});ro.observe(svg);
 }
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){const SW=navigator.serviceWorker;let ctl=SW.controller,pend=false;const busy=()=>[...document.querySelectorAll('.sheet,.intro')].some(e=>e.getClientRects().length>0);SW.addEventListener('controllerchange',()=>{const prev=ctl;ctl=SW.controller;if(!prev)return;if(document.visibilityState==='visible'&&!busy())location.reload();else pend=true;});addEventListener('load',()=>SW.register('sw.js').then(reg=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(pend){location.reload();return;}reg.update().catch(()=>{});});}).catch(()=>{}));}</script>
 </body>
 </html>
