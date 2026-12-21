@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6d1a36">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Paris">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Paris at Christmas</title>
+<meta name="claude:search" content="A day-by-day itinerary for four days in Paris at Christmas. Tap a day to see its stops numbered on a schematic map with the Seine, with a timeline marking fixed and flexible stops, walking distance and a map link for each stop. Below are the meals, the bookings and key facts, like a printed travel plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f5,#160b10);--ink:light-dark(#24151b,#f3ebe7);--mute:light-dark(#6e5961,#b8a6ac);--line:light-dark(#eadfdb,#38252e);--card:light-dark(#ffffff,#21121a);--wine:light-dark(#7a1f3d,#e58aa3);--seine:light-dark(#a9cde3,#2d5670);--band:light-dark(#6d1a36,#3a0e1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:26px 0 20px}
+h1{font:400 clamp(34px,6vw,52px)/1.05 'DM Serif Display',Georgia,serif;margin:0}
+header p{margin:8px 0 0;color:#f1dfe5;font-size:15px}
+h2{font:400 26px/1.1 'DM Serif Display',Georgia,serif;margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.tabs button,.opt button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.tabs button.on,.opt button.on{background:var(--wine);border-color:var(--wine);color:var(--bg)}
+button:focus-visible,a:focus-visible,.row:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.opt span{font-size:14px;color:var(--mute)}
+.optnote{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:70ch}
+.main{display:grid;gap:20px;padding-bottom:28px}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.mapbox{position:sticky;top:12px}}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+svg{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 6px 4px}
+.stats b{display:block;font-size:20px;font-weight:600}
+.stats span{font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:4px 6px 6px}
+.row{display:grid;grid-template-columns:30px 88px minmax(0,1fr);gap:10px;padding:10px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:8px}
+.row.on{background:color-mix(in srgb,var(--wine) 11%,transparent)}
+.num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.name{font-weight:600}
+.chip{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;margin-left:6px;white-space:nowrap}
+.fix{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.flex{border:1px dashed var(--mute);color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:2px}
+a.maps{display:inline-block;font-size:14px;color:var(--wine);padding:6px 0 0;text-decoration:none;font-weight:500}
+.cards{display:grid;gap:16px;padding:8px 0 40px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.card li:first-child{border-top:0}
+.card li span{color:var(--mute)}
+.small{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(18,6,11,.6)}
+.sheet[hidden]{display:none}
+.pop{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+@media(min-width:700px){.sheet{align-items:center;padding:24px}.pop{border-radius:18px}}
+.ph{position:relative;aspect-ratio:3/2;background:color-mix(in srgb,var(--wine) 14%,var(--card))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:400 26px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.pb{padding:14px 18px 18px}
+.pm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;color:var(--mute)}
+.pm .chip{margin-left:0}
+.pt{font:400 27px/1.15 'DM Serif Display',Georgia,serif;margin:8px 0 6px}
+.pd{margin:8px 0 10px;font-size:16px}
+.pn{margin:0 0 6px;font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.pn b{color:var(--ink);font-weight:600;margin-right:4px}
+.pnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.pnav button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+.pnav button:disabled{opacity:.35;cursor:default}
+.pc{font-size:12px;color:var(--mute);margin:10px 0 0}
+.pc a{color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Paris at Christmas</h1>
+<p>Wed 23 to Sun 27 December 2026. Tap a day, then tap any stop for a photo and a few words about it.</p>
+</div></header>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<div class="main">
+<div class="mapbox">
+<svg id="map" role="img" aria-label="Map of the day's stops"></svg>
+<div class="stats" id="stats"></div>
+<div class="legend"><span>● filled: fixed (booking, opening hours, daylight)</span><span>○ open: flexible, can move or drop</span><span>dashed line: metro</span></div>
+</div>
+<div id="list"></div>
+</div>
+
+<div class="cards">
+<div class="card"><h2>Meals</h2><ul>
+<li><b>Wed 23</b> dinner: Bouillon Pigalle, 21:45</li>
+<li><b>Thu 24</b> lunch: flexible. A mille-feuille and coffee at Café de la Paix before or right after the Garnier, if time allows <span>(something savoury on the way: Aki Boulanger / Onigiri Mamma, rue Sainte-Anne, or the Tuileries market)</span><br>dinner: the Tuileries market <span>(crêpes Suzette backup: Brasserie La Lorraine, Place des Ternes, 10 min from the Arc)</span></li>
+<li><b>Fri 25</b> lunch, decided on the spot: the Eiffel market, the Saint-Germain market or Café de Flore<br>dinner: L’Atelier Entrecôte, Bastille, 21:00</li>
+<li><b>Sat 26</b> lunch: in the passages, flexible<br>dinner: Le Procope, 21:30, crêpes flambées for dessert if on</li>
+<li><span>Breakfasts:</span> Angelina, Carette, Le Grenier à Pain; Sun 27 before the taxi: Jolie Miche (176 av. de Clichy) or Pleincœur (64 rue des Batignolles), both from 08:00</li>
+<li><span>Sweet stops:</span> Chapon mousse (rue Tiquetonne), Odette cream puffs (rue Galande); nearby options: Stohrer and Boulangerie du Sentier</li>
+</ul></div>
+<div class="card"><h2>Bookings</h2><ul>
+<li>Louvre, Thu 24, 9:30 <span>booked</span></li>
+<li>Palais Garnier, Thu 24, 13:00</li>
+<li>Bouillon Pigalle, Wed 23, 21:45</li>
+<li>L’Atelier Entrecôte Bastille, Fri 25, 21:00</li>
+<li>Vedettes du Pont Neuf, Sat 26, 19:45</li>
+<li>Le Procope, Sat 26, 21:30</li>
+<li>Canard & Champagne, Sat 26 lunch <span>optional</span></li>
+<li>Orangerie, Thu 24 <span>completely optional</span></li>
+</ul><p class="small">Only the Louvre is marked as booked here.</p></div>
+<div class="card"><h2>Key facts</h2><ul>
+<li><b>Out</b> Wed 23, Athens 17:00 to CDG 19:35, Aegean</li>
+<li><b>Back</b> Sun 27, CDG 11:40 to Athens 15:50, Aegean. Taxi from the hotel about 08:45</li>
+<li><b>Hotel</b> ibis Paris 17 Clichy-Batignolles, 10 rue Bernard Buffet. Metro Porte de Clichy (14, 13) or Brochant (13)</li>
+<li><b>25 Dec</b> public holiday: museums, shops and most bakeries shut; sights, markets and cafés open</li>
+<li><b>Light</b> sunset 16:57; the tower sparkles 5 min on the hour from 18:00</li>
+<li><b>Check</b> engraving at Guerlain and Pandora, the Four Seasons on Christmas Eve, Carette, the markets and Notre-Dame on the 25th, the Chapon mousse bar on rue Tiquetonne, Café de la Paix's daytime hours on the 24th, the 19:45 cruise</li>
+<li><b>Getting around</b> metro and on foot; a taxi only for the airport</li>
+</ul></div>
+</div>
+</div>
+<script>
+{
+const COL={'23':'#7c7378','24':'#9b2c55','25':'#23809a','26':'#c25a1f'};
+const X=o=>40+(o-2.280)*6525, Y=a=>40+(48.895-a)*9886;
+const HOTEL=[48.89218,2.315];
+const S=(t,n,a,o,f,c,note,q,m)=>({t,n,a,o,f,c,note,q,m:m||0});
+const D={
+'23':[S('21:45','Bouillon Pigalle',48.88262,2.33741,1,'book 21:45','Line 13 Brochant to Place de Clichy, 2 stops, then 8 min.','Bouillon Pigalle, 22 Boulevard de Clichy, Paris',1),
+S('~23:00','Moulin Rouge, lit',48.8841,2.33225,0,'outside, skip if tired','Then line 13 back, or 20 min on foot.','Moulin Rouge, Paris')],
+'24':[
+S('08:00','Angelina',48.8657,2.3296,0,'hot chocolate','Line 14 to Pyramides, then 7 min on foot.','Angelina, 226 Rue de Rivoli, Paris',1),
+S('09:30–12:00','Louvre',48.86115,2.33803,1,'booked 9:30','Start heading for the exit around 11:50.','Pyramide du Louvre, Paris'),
+S('12:00–12:20','Place Vendôme and the Ritz',48.8678,2.3294,0,'on the way','Through the Tuileries gate on rue de Rivoli, then up rue de Castiglione.','Place Vendôme, Paris'),
+S('13:00–13:45','Palais Garnier',48.87196,2.33163,1,'slot 13:00','At the door by 12:50, with ID for the €15 EEA rate.','Palais Garnier, Paris'),
+S('optional','Café de la Paix: mille-feuille',48.8708,2.3316,0,'optional, if time allows','Facing the Opéra at 5 place de l’Opéra. A coffee and their mille-feuille, best right after the visit (13:45–14:15): that pushes the shops about 25 min, taken from the Tuileries. Before the visit (12:30–12:55) also works, but it is tight. Pricey; daytime hours on the 24th unconfirmed. For something savoury on the way instead: Aki Boulanger or Onigiri Mamma on rue Sainte-Anne, or a crêpe at the Tuileries market.','Café de la Paix, 5 Place de l’Opéra, Paris'),
+S('14:00','Madeleine',48.87013,2.32454,0,'10 min','Step inside.','Église de la Madeleine, Paris'),
+S('14:20–14:50','Longchamp, 404 Saint-Honoré',48.8676,2.3255,1,'hot stamping','6 min from the Madeleine. Personalised items are final sale.','Longchamp, 404 Rue Saint-Honoré, Paris'),
+S('14:55–15:25','Guerlain, 356 Saint-Honoré',48.8664,2.3283,1,'lipstick engraving','The Vendôme boutique, a few minutes along the street. Call first to check they engrave on the spot: +33 1 42 60 68 61.','Guerlain, 356 Rue Saint-Honoré, Paris'),
+S('optional','Orangerie, quick look',48.8636,2.3220,0,'completely optional','Needs a booked slot, and last entry is probably about 16:15. Only fits by pushing Guerlain and Pandora later, which costs the Tuileries in daylight.','Musée de l’Orangerie, Paris'),
+S('15:40–16:05','Pandora, Carrousel du Louvre',48.8628,2.3349,1,'charm engraving','Entrance at 99 rue de Rivoli. Check in store that they engrave.','Pandora, Carrousel du Louvre, Paris'),
+S('16:10–17:50','Tuileries: souvenirs, stroll, market dinner',48.8652,2.3240,0,'market meal 1, closes 19:30','In from the Louvre end, walking west. Sunset at 16:57, then the lights come on. Eat your fill at the market around 17:00: that is dinner.','48.8648,2.3238'),
+S('18:00–19:05','The Champs-Élysées: shops under the lights',48.8668,2.3149,0,'many shops close early today','Across Concorde, vin chaud at the Champs market on the way.','Avenue des Champs-Élysées, Paris'),
+S('19:15–20:00','Four Seasons George V',48.8688,2.3008,0,'check Christmas Eve walk-ins','Dessert and hot chocolate in La Galerie, about €28. If it does not happen tonight, it is an option on the 25th morning.','Four Seasons Hotel George V, Paris'),
+S('20:15','Arc de Triomphe, lit',48.87378,2.29504,0,'outside only','Via the underpass. Home: line 2 from Charles de Gaulle–Étoile to Place de Clichy, then line 13 to Brochant, about 25 min.','Arc de Triomphe, Paris')],
+'25':[
+S('09:00–09:45','Carette, Trocadéro',48.86372,2.28724,0,'check it opens on the 25th','Line 14 to Saint-Lazare, then line 9 to Trocadéro, about 30 min. Keep it to a hot chocolate and something small if lunch is the Eiffel market.','Carette Trocadéro, Paris',1),
+S('09:50','Trocadéro esplanade, first sight',48.86195,2.28847,0,'','The morning sun is behind the tower from here; the lit side faces the Champ de Mars.','Esplanade du Trocadéro, Paris'),
+S('10:05–10:50','Under the tower, Champ de Mars',48.85614,2.29782,0,'Christmas morning, quiet','Over the Pont d’Iéna and under the tower, sun behind you.','Champ de Mars, Paris'),
+S('11:00','Avenue Rapp',48.8587,2.3012,0,'the street view','','Avenue Rapp, Paris'),
+S('optional','Eiffel Christmas market, lunch option',48.8600,2.2985,0,'decide on the spot','On the quai at the foot of the tower, a gourmet village with an ice rink. About 11:15–12:15 if you eat here; check its Christmas Day hours. Then RER C from Pont de l’Alma.','Marché de Noël Tour Eiffel, Quai Jacques Chirac, Paris'),
+S('optional','Four Seasons George V',48.8688,2.3008,0,'only if missed on the 24th','Over the Pont de l’Alma, 12 min. About 45 min and 1 km extra. Then line 1 from George V to Concorde and line 12 to Rue du Bac, 8 min to Saint-Germain.','Four Seasons Hotel George V, Paris'),
+S('12:15–13:00','Saint-Germain: the church, its Christmas market, Rue de Buci',48.8539,2.3352,0,'lunch option, or a browse','RER C from Pont de l’Alma to Saint-Michel, then rue Saint-André-des-Arts. The market is small, about 25–30 chalets.','Marché de Noël Saint-Germain-des-Prés, Paris',1),
+S('13:00–14:30','Café de Flore',48.85414,2.33263,0,'lunch, or coffee and dessert','Open on holidays. Lunch here if neither market suited; otherwise coffee and dessert. The long sit is the day’s main rest.','Café de Flore, Paris'),
+S('14:45–15:30','Jardin du Luxembourg',48.84672,2.33641,1,'closes 16:30','','Jardin du Luxembourg, Paris'),
+S('15:40','Panthéon, outside',48.84619,2.34605,0,'on the way','Then down rue Saint-Jacques to the river.','Panthéon, Paris'),
+S('16:00–16:50','Notre-Dame',48.85294,2.35005,0,'check Christmas Day visits','Inside if visits run between the Christmas Masses. Sunset at 16:57 as you come out.','Cathédrale Notre-Dame de Paris'),
+S('17:00–17:25','Île Saint-Louis, Notre-Dame lit from behind',48.8515,2.3540,0,'drop if tired','From the Quai d’Orléans, then over the Pont Louis-Philippe (Mélodies Graphiques, window only). Skipping it saves about 0.7 km.','Quai d’Orléans, Paris'),
+S('17:40–18:45','Hôtel de Ville Christmas village, lit',48.8565,2.3522,0,'open till 21:00','Snowflakes projected on the façade from 18:00, a free carousel, vin chaud.','Hôtel de Ville, Paris'),
+S('19:00','Rue des Rosiers',48.85779,2.35814,0,'Friday evening, quiet','Shabbat and Christmas: mostly shut, a walk through.','Rue des Rosiers, Paris'),
+S('19:30–20:45','Place des Vosges, lit',48.85563,2.36553,0,'slow time','The arcades lit at night. Dinner is 5 min away.','Place des Vosges, Paris'),
+S('21:00','L’Atelier Entrecôte, Bastille',48.8545,2.3685,1,'book 21:00','Home: line 1 to Gare de Lyon, then line 14 straight to Porte de Clichy, about 30 min.','L’Atelier Entrecôte et Volaille, 21 Boulevard Beaumarchais, Paris')],
+'26':[
+S('08:45','Le Grenier à Pain, Abbesses',48.88528,2.33672,0,'open Thu–Mon','Line 14 to Saint-Lazare, line 12 to Abbesses, about 25 min. Take the lift up: the metro does the climb.','Le Grenier à Pain, 38 Rue des Abbesses, Paris',1),
+S('09:15','Avenue Junot',48.88919,2.33635,0,'the one climb','Up rue Lepic past the Moulin de la Galette: short, and the only real climb of the morning.','Avenue Junot, Paris'),
+S('09:35','Place du Tertre',48.88653,2.3408,0,'top of the hill','','Place du Tertre, Paris'),
+S('09:50–10:10','Sacré-Cœur',48.88681,2.3440,0,'','The view over Paris.','Basilique du Sacré-Cœur, Paris'),
+S('10:25–11:30','Montmartre shops',48.8842,2.3330,1,'needs shops open','Downhill from here: the steps beside the funicular, rue Yvonne-Le-Tac, then rue des Abbesses and rue Lepic. Lift down at Abbesses.','Rue des Abbesses, Paris'),
+S('11:50–13:00','Galeries Lafayette',48.8740,2.33213,1,'needs an open day','Line 12 Abbesses to Trinité, then 5 min on foot. The dome tree, the rooftop, souvenirs.','Galeries Lafayette Haussmann, Paris',1),
+S('13:15–14:30','Passages Verdeau, Jouffroy, Panoramas, with lunch',48.8722,2.3423,0,'lunch where you like','15 min along the boulevard. Lunch ideas: Canard & Champagne inside the Panoramas (book; lunch about 12:00–14:00), Le Grand Colbert or A Priori Thé at Galerie Vivienne, or Lafayette Gourmet before you leave.','Passage Jouffroy, Paris'),
+S('14:35–15:10','BnF, Galerie Vivienne, Athanase',48.8667,2.3392,1,'BnF 10:00–18:00 today','Athanase: old maps and globes, 6 rue Vivienne.','Galerie Vivienne, Paris'),
+S('15:25–15:45','Chapon, 56 rue Tiquetonne',48.8648,2.3472,0,'the mousse','Ask ahead whether this shop has the mousse bar; it can run out late in the day. Fallback: Chapon rue Saint-Sulpice, near Monte Cristo.','Chapon, 56 Rue Tiquetonne, Paris'),
+S('15:45–16:10','Passage du Grand Cerf, Louise Carmen',48.8648,2.34939,0,'this or the bookstalls','Louise Carmen is at no. 6 in the passage. Choose on the spot.','Passage du Grand Cerf, Paris'),
+S('optional','Bookstalls, Quai Saint-Michel and Quai de Montebello',48.8532,2.3450,0,'instead of the Grand Cerf','About 16:10–16:50. Open till sunset (16:58) at each seller’s whim; many stay shut in winter. 25 min from Chapon via Châtelet.','Quai Saint-Michel, Paris'),
+S('16:50–17:35','Shakespeare and Company',48.8526,2.3471,0,'','No photos in the shop. Then, if you like: a vin chaud at the Notre-Dame market beside it (open till 21:00), or cream puffs at Odette, 77 rue Galande, 2 min away.','Shakespeare and Company, Paris'),
+S('optional','Librairie Monte Cristo',48.85133,2.33881,0,'if time','Rue de l’Odéon, 12 min from Shakespeare.','Librairie Monte Cristo, Rue de l’Odéon, Paris'),
+S('optional','Marin Montagut',48.8490,2.3310,0,'only if energy is left','On rue Madame, 10 min from Monte Cristo. About 1 km extra; check its closing time.','Marin Montagut, 48 Rue Madame, Paris'),
+S('19:45–20:45','Vedettes du Pont Neuf, the last night on the Seine',48.85742,2.34096,1,'book the 19:45','The lit quais lead to the boat at Square du Vert-Galant. About an hour: round the islands, then down the Seine towards the lit tower and back. Times vary by date: confirm the 19:45 when booking.','Vedettes du Pont Neuf, Square du Vert-Galant, Paris'),
+S('21:30','Le Procope, the last dinner',48.8535,2.33875,1,'book 21:30','10 min from the boat. Ask whether the crêpes flambées au Grand Marnier are on. Home: line 4 from Odéon to Châtelet, then line 14 to Porte de Clichy. The airport taxi leaves at 08:45: pack in the morning.','Le Procope, 13 Rue de l’Ancienne Comédie, Paris')]};
+const MET={'23':['~2 km','21:00–23:30'],'24':['~10 km','08:00–20:30'],'25':['~11 km','09:00–22:30'],'26':['~11 km','08:45–23:00']};
+const SEINE=[[[48.8495,2.2800],[48.8556,2.2877],[48.8600,2.2928],[48.8628,2.2975],[48.8643,2.3015],[48.8641,2.3105],[48.8637,2.3197],[48.8622,2.3255],[48.8605,2.3297],[48.8583,2.3375],[48.8572,2.3412]],
+[[48.8572,2.3412],[48.8576,2.3440],[48.8566,2.3470],[48.8557,2.3495],[48.8548,2.3525],[48.8540,2.3555],[48.8527,2.3580],[48.8505,2.3605],[48.8475,2.3650],[48.8445,2.3705]],
+[[48.8572,2.3412],[48.8540,2.3440],[48.8531,2.3470],[48.8524,2.3495],[48.8516,2.3520],[48.8506,2.3548],[48.8495,2.3590],[48.8475,2.3650]]];
+const AREAS=[['Montmartre',470,92],['Champs-Élysées',215,240],['Marais',575,385],['Saint-Germain',300,520],['Latin Quarter',495,548],['Seine',240,368],['Opéra',395,232]];
+const LABEL={'23':'Wed 23','24':'Thu 24','25':'Fri 25','26':'Sat 26'},HASH={'23':'wed','24':'thu','25':'fri','26':'sat'};
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('map');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ID={"Bouillon Pigalle": "pigalle", "Moulin Rouge, lit": "moulin", "Angelina": "angelina", "Louvre": "louvre", "Place Vendôme and the Ritz": "vendome", "Palais Garnier": "garnier", "Café de la Paix: mille-feuille": "paix", "Madeleine": "madeleine", "Longchamp, 404 Saint-Honoré": "longchamp", "Guerlain, 356 Saint-Honoré": "guerlain", "Orangerie, quick look": "orangerie", "Pandora, Carrousel du Louvre": "pandora", "Tuileries: souvenirs, stroll, market dinner": "tuileries", "The Champs-Élysées: shops under the lights": "champs", "Four Seasons George V": "fourseasons", "Arc de Triomphe, lit": "arc", "Carette, Trocadéro": "carette", "Trocadéro esplanade, first sight": "trocadero", "Under the tower, Champ de Mars": "champdemars", "Avenue Rapp": "rapp", "Eiffel Christmas market, lunch option": "eiffelmkt", "Saint-Germain: the church, its Christmas market, Rue de Buci": "stgermain", "Café de Flore": "flore", "Jardin du Luxembourg": "luxembourg", "Panthéon, outside": "pantheon", "Notre-Dame": "notredame", "Île Saint-Louis, Notre-Dame lit from behind": "stlouis", "Hôtel de Ville Christmas village, lit": "hdv", "Rue des Rosiers": "rosiers", "Place des Vosges, lit": "vosges", "L’Atelier Entrecôte, Bastille": "atelier", "Le Grenier à Pain, Abbesses": "grenier", "Avenue Junot": "junot", "Place du Tertre": "tertre", "Sacré-Cœur": "sacrecoeur", "Montmartre shops": "montmartre", "Galeries Lafayette": "lafayette", "Passages Verdeau, Jouffroy, Panoramas, with lunch": "passages", "BnF, Galerie Vivienne, Athanase": "vivienne", "Chapon, 56 rue Tiquetonne": "chapon", "Passage du Grand Cerf, Louise Carmen": "grandcerf", "Bookstalls, Quai Saint-Michel and Quai de Montebello": "bouquinistes", "Shakespeare and Company": "shakespeare", "Librairie Monte Cristo": "montecristo", "Marin Montagut": "montagut", "Vedettes du Pont Neuf, the last night on the Seine": "vedettes", "Le Procope, the last dinner": "procope"};
+const INFO={"pigalle": {"d": "A modern take on the old Paris bouillon, the cheap workers' canteens: French classics like egg mayonnaise, steak-frites and profiteroles at very low prices, in a big, buzzing dining room on two floors.", "img": "img/pigalle.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Paris_Chartier_1304.jpg", "cr": "Photo: Michel wal, CC BY-SA 3.0, Wikimedia Commons", "ill": "Bouillon Chartier, the classic of the genre, for illustration"}, "moulin": {"d": "The cabaret that made the French cancan famous, open since 1889, with its red windmill on the boulevard de Clichy. Worth seeing lit up at night, even just from outside.", "img": "img/moulin.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Moulin_rouge.jpg", "cr": "Photo: Unknown author, CC BY-SA 3.0, Wikimedia Commons"}, "angelina": {"d": "A Belle Époque tea room on rue de Rivoli, open since 1903, famous for its very thick hot chocolate (L'Africain) served with whipped cream, and for its Mont-Blanc pastry.", "img": "img/angelina.jpg", "cu": "https://commons.wikimedia.org/wiki/File:AngelinaParis2.JPG", "cr": "Photo: Robert Schediwy, CC BY-SA 3.0, Wikimedia Commons"}, "louvre": {"d": "The world's most visited museum, once the palace of the kings of France. I.M. Pei's glass pyramid (1989) is the entrance; inside are the Mona Lisa, the Venus de Milo and the Winged Victory.", "img": "img/louvre.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg", "cr": "Photo: Benh LIEU SONG (Flickr), CC BY-SA 3.0, Wikimedia Commons"}, "vendome": {"d": "An octagonal 17th-century square of matching façades, home to the Ritz and the great jewellers. The column in the middle is clad in bronze from cannon Napoleon captured at Austerlitz.", "img": "img/vendome.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Place_Vendome,_Paris_20_April_2011.jpg", "cr": "Photo: Giorgio Galeotti, CC BY-SA 2.0, Wikimedia Commons"}, "garnier": {"d": "The opera house of Napoleon III's Paris, opened in 1875: the grand marble staircase, the gilded Grand Foyer, and Chagall's painted ceiling in the auditorium. It inspired The Phantom of the Opera.", "img": "img/garnier.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg", "cr": "Photo: Peter Rivera, CC BY 2.0, Wikimedia Commons"}, "paix": {"d": "The grand café facing the Opéra, open since 1862, with a listed Second Empire interior of gilding, mirrors and painted ceilings. Its mille-feuille is the one to order.", "img": "img/paix.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_la_Paix_Paris_France.JPG", "cr": "Photo: User: (WT-shared) Riggwelter at wts wikivoyage, CC BY-SA 4.0, Wikimedia Commons"}, "madeleine": {"d": "A church built like a Greek temple, ringed by 52 Corinthian columns, started under Louis XV and finished in 1842. Inside it is dim, golden and quiet.", "img": "img/madeleine.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Eglise_de_la_Madeleine_2024.jpg", "cr": "Photo: Callaway Kosine – de Suzannet, CC BY 3.0, Wikimedia Commons"}, "longchamp": {"d": "Longchamp's Saint-Honoré store. They can hot-stamp initials on a Le Pliage bag or a leather piece, which turns it into a personal gift.", "img": "img/longchamp.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Rue_Saint-Honor%C3%A9,_2_August_2015.jpg", "cr": "Photo: Norio NAKAYAMA from saitama, japan, CC BY-SA 2.0, Wikimedia Commons", "ill": "Rue Saint-Honoré"}, "guerlain": {"d": "The perfume and beauty house founded in Paris in 1828. Its boutiques can engrave a Rouge G lipstick case, a gift that is used every day (call ahead to confirm they do it on the spot).", "img": "img/guerlain.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Flickr_-_Spixey_-_Guerlain.jpg", "cr": "Photo: Ann Biddle, CC BY 2.0, Wikimedia Commons", "ill": "A Guerlain boutique, for illustration"}, "orangerie": {"d": "A small museum at the end of the Tuileries, built around Monet's Water Lilies: eight huge canvases wrapped around two oval rooms lit from the sky.", "img": "img/orangerie.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_l%E2%80%99Orangerie_exterior.JPG", "cr": "Photo: Homonihilis, CC BY-SA 3.0, Wikimedia Commons"}, "pandora": {"d": "The shopping arcade under the Louvre, with I.M. Pei's inverted glass pyramid at its centre. Pandora is here, for an engraved charm.", "img": "img/pandora.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Carrousel_du_Louvre_Septembre_2016.jpg", "cr": "Photo: Mohatatou, CC BY-SA 4.0, Wikimedia Commons", "ill": "The Carrousel du Louvre arcade"}, "tuileries": {"d": "The Tuileries Christmas market fills the garden along rue de Rivoli: wooden chalets, vin chaud, hot food and fairground rides. At dusk the lights come on and it is at its best.", "img": "img/tuileries.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Christmas_Market_@_Paris_15_City_Hall_@_Paris_15_(31843293215).jpg", "cr": "Photo: Guilhem Vellut from Paris, France, CC BY 2.0, Wikimedia Commons", "ill": "A Paris Christmas market, for illustration"}, "champs": {"d": "The avenue from Concorde up to the Arc de Triomphe, its rows of plane trees wrapped in Christmas lights from late November to early January.", "img": "img/champs.jpg", "cu": "https://commons.wikimedia.org/wiki/File:1004_Arc_de_Triomphe_in_Paris_at_night_long_exposure_Photo_by_Giles_Laurent.jpg", "cr": "Photo: Giles Laurent, CC BY-SA 4.0, Wikimedia Commons"}, "fourseasons": {"d": "A 1928 palace hotel just off the Champs-Élysées, known for the huge flower displays by Jeff Leatham. La Galerie serves pastries and hot chocolate in the middle of them.", "img": "img/fourseasons.jpg", "cu": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_George-V,_31_avenue_George-V,_Paris_8e_1.jpg", "cr": "Photo: Polymagou, CC BY-SA 4.0, Wikimedia Commons"}, "arc": {"d": "Napoleon's triumphal arch, 50 metres tall, over the Tomb of the Unknown Soldier, whose flame is rekindled every evening at 18:30. Twelve avenues fan out from it.", "img": "img/arc.jpg", "cu": "https://commons.wikimedia.org/wiki/File:1002_Arc_de_Triomphe_in_Paris_at_night_Photo_by_Giles_Laurent.jpg", "cr": "Photo: Giles Laurent, CC BY-SA 4.0, Wikimedia Commons"}, "carette": {"d": "A pâtisserie and tea room on Place du Trocadéro, open since 1927, known for its macarons, its pastries and a proper thick hot chocolate.", "img": "img/carette.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Plaque_Place_Trocad%C3%A9ro_11_Novembre_-_Paris_XVI_(FR75)_-_2026-07-11_-_1.jpg", "cr": "Photo: Chabe01, CC BY-SA 4.0, Wikimedia Commons", "ill": "Place du Trocadéro, where Carette is"}, "trocadero": {"d": "The terrace of the Palais de Chaillot, built for the 1937 World's Fair, with the classic full view of the Eiffel Tower across the Seine.", "img": "img/trocadero.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg", "cr": "Photo: Benh LIEU SONG, Public domain, Wikimedia Commons", "ill": "The Eiffel Tower"}, "champdemars": {"d": "The long lawn below the Eiffel Tower, once a military parade ground. Standing between the tower's four legs gives its real scale: 330 metres of iron, built for the 1889 World's Fair.", "img": "img/champdemars.jpg", "cu": "https://commons.wikimedia.org/wiki/File:MG-Paris-Champ_de_Mars.jpg", "cr": "Photo: Mattgirling, CC BY-SA 3.0, Wikimedia Commons", "ill": "The Champ de Mars seen from the tower"}, "rapp": {"d": "A street of Art Nouveau buildings with the Eiffel Tower framed at its end. No. 29, by Jules Lavirotte (1901), has one of the wildest façades in Paris.", "img": "img/rapp.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Immeuble_art_nouveau_de_Jules_Lavirotte_%C3%A0_Paris_(5519755116).jpg", "cr": "Photo: Jean-Pierre Dalbéra from Paris, France, CC BY 2.0, Wikimedia Commons", "ill": "No. 29, by Jules Lavirotte"}, "eiffelmkt": {"d": "A Christmas market on the quai at the foot of the tower: gourmet stalls, artisans and an ice rink, with the tower overhead.", "img": "img/eiffelmkt.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Christmas_market_@_Jardin_de_la_Fondation_d%27Auteuil_@_Paris_(31578666805).jpg", "cr": "Photo: Guilhem Vellut from Paris, France, CC BY 2.0, Wikimedia Commons", "ill": "A Paris Christmas market, for illustration"}, "stgermain": {"d": "One of the oldest churches in Paris, its bell tower dating from around the year 1000. The small Christmas market sits in front, and Rue de Buci's food shops and cafés are a step away.", "img": "img/stgermain.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Abbaye_de_Saint-Germain-des-Pr%C3%A9s_140131_1.jpg", "cr": "Photo: DXR, CC BY-SA 3.0, Wikimedia Commons"}, "flore": {"d": "The Saint-Germain café of Sartre and Simone de Beauvoir, barely changed since the 1930s: red banquettes, mahogany and mirrors. The hot chocolate is the classic order.", "img": "img/flore.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore,_172_boulevard_Saint-Germain,_Paris_6e.jpg", "cr": "Photo: Celette, CC BY-SA 4.0, Wikimedia Commons"}, "luxembourg": {"d": "The garden of the French Senate, with the Medici Fountain, the big octagonal pond and its famous green chairs. Bare trees in winter and few people.", "img": "img/luxembourg.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Palais_du_Luxembourg,_Paris_(38453204755)_(cropped).jpg", "cr": "Photo: xiquinhosilva from Cacau, CC BY 2.0, Wikimedia Commons", "ill": "The Luxembourg Palace"}, "pantheon": {"d": "A neoclassical temple on the hill of Sainte-Geneviève where France buries its great: Voltaire, Rousseau, Victor Hugo, Marie Curie.", "img": "img/pantheon.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Pantheon_of_Paris_007.JPG", "cr": "Photo: Moonik, CC BY-SA 3.0, Wikimedia Commons"}, "notredame": {"d": "The Gothic cathedral, reopened in December 2024 after the 2019 fire, its stone cleaned bright and its spire rebuilt. Entry is free.", "img": "img/notredame.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_4_October_2017.jpg", "cr": "Photo: Ali Sabbagh, CC0, Wikimedia Commons", "ill": "Photographed in 2017; the spire has been rebuilt to the same design"}, "stlouis": {"d": "A quiet island of 17th-century mansions just behind Notre-Dame. From the Quai d'Orléans you see the cathedral's apse and flying buttresses lit at night.", "img": "img/stlouis.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Le_quai_de_B%C3%A9thune_dans_l%27%C3%AEle_St_Louis,_le_pont_de_la_Tournelle_et_la_Seine.jpg", "cr": "Photo: Jean-Pierre Dalbéra, CC BY 2.0, Wikimedia Commons"}, "hdv": {"d": "Paris's neo-Renaissance city hall. In December its square becomes a free Christmas village with a carousel, and snowflakes are projected onto the façade in the evening.", "img": "img/hdv.jpg", "cu": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_ville_fa%C3%A7ade_principale_Paris_11.jpg", "cr": "Photo: Chabe01, CC BY-SA 4.0, Wikimedia Commons"}, "rosiers": {"d": "The heart of the old Jewish quarter of the Marais, known for its falafel and pastry shops. On a Friday evening at Christmas it will be calm and mostly shut, just a walk through.", "img": "img/rosiers.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Rue_Rosiers_-_Paris_IV_(FR75)_-_2021-05-25_-_1.jpg", "cr": "Photo: Chabe01, CC BY-SA 4.0, Wikimedia Commons"}, "vosges": {"d": "The oldest planned square in Paris, inaugurated in 1612: 36 matching red-brick houses over stone arcades around a garden. Victor Hugo lived at no. 6.", "img": "img/vosges.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Paris-place-des-vosges.jpg", "cr": "Photo: Unknown author, CC BY-SA 2.5, Wikimedia Commons"}, "atelier": {"d": "L'Atelier Entrecôte et Volaille on boulevard Beaumarchais, near Bastille: entrecôte with its sauce and fries. The steak dinner on the list.", "img": "img/atelier.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Reel_and_Brand_-_September_2021_-_Sarah_Stierch_05.jpg", "cr": "Photo: Missvain, CC BY 4.0, Wikimedia Commons", "ill": "Steak frites, for illustration"}, "grenier": {"d": "A bakery on rue des Abbesses whose baker, Djibril Bodian, has twice won the city's best baguette prize, which means supplying the Élysée Palace for a year.", "img": "img/grenier.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Paris_Boulangerie_Le_Grenier_%C3%A0_pain_-_Djibril_Bodian_-_2015_-_2010-8038.jpg", "cr": "Photo: GodeNehler, CC BY-SA 4.0, Wikimedia Commons"}, "junot": {"d": "Montmartre's quietest, smartest street: artists' villas, hidden gardens and the Villa Léandre cul-de-sac. On the way up rue Lepic you pass the Moulin de la Galette.", "img": "img/junot.jpg", "cu": "https://commons.wikimedia.org/wiki/File:P1040823_Paris_XVIII_avenue_Junot_rwk.JPG", "cr": "Photo: Mbzt, CC BY 3.0, Wikimedia Commons"}, "tertre": {"d": "The old village square at the top of Montmartre, filled with painters at their easels. The busiest spot on the hill, so best seen early, as you will.", "img": "img/tertre.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Restaurants,_Place_du_Tertre,_Paris_30_September_2019.jpg", "cr": "Photo: Pierre Blaché from Paris, France, CC0, Wikimedia Commons"}, "sacrecoeur": {"d": "The white basilica crowning Montmartre, finished in 1914 and consecrated in 1919. From its steps the whole of Paris lies below.", "img": "img/sacrecoeur.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Le_sacre_coeur.jpg", "cr": "Photo: Tonchino, CC BY-SA 3.0, Wikimedia Commons"}, "montmartre": {"d": "Rue des Abbesses and rue Lepic, the village's everyday streets: independent shops, delis and cafés, and the 'I love you' wall in the little Jehan-Rictus garden.", "img": "img/montmartre.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Place_des_Abbesses_1,_Paris_24_August_2013.jpg", "cr": "Photo: flightlog, CC BY 2.0, Wikimedia Commons", "ill": "Place des Abbesses"}, "lafayette": {"d": "The department store under a 1912 Art Nouveau glass dome. At Christmas a giant tree fills the dome, and the free rooftop looks out over the Opéra and the city.", "img": "img/lafayette.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Galerie_Lafayette_Haussmann_Dome.jpg", "cr": "Photo: Benh LIEU SONG (Flickr), CC BY-SA 3.0, Wikimedia Commons"}, "passages": {"d": "Three 19th-century covered passages in a row, under glass roofs with mosaic floors: old toy, cane and print shops, and the Grévin wax museum. The Panoramas, from 1799, is the oldest in Paris.", "img": "img/passages.jpg", "cu": "https://commons.wikimedia.org/wiki/File:PassageJouffroy1.jpg", "cr": "Photo: David Pendery, CC BY-SA 4.0, Wikimedia Commons", "ill": "Passage Jouffroy"}, "vivienne": {"d": "The most elegant covered passage in Paris (1823), all mosaics and glass, beside the BnF's Richelieu site, whose great oval reading room is open to visitors for free.", "img": "img/vivienne.jpg", "cu": "https://commons.wikimedia.org/wiki/File:GalerieVivienne1.jpg", "cr": "Photo: David Pendery, CC BY-SA 4.0, Wikimedia Commons"}, "chapon": {"d": "Patrice Chapon's chocolate house. Some of its shops have a mousse bar: chocolate mousse scooped like ice cream, from single-origin chocolates.", "img": "img/chapon.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Chocolate_coffee_mousse.jpg", "cr": "Photo: Lu from Seattle, USA, CC BY 2.0, Wikimedia Commons", "ill": "Chocolate mousse, for illustration"}, "grandcerf": {"d": "A tall, light covered passage from 1825, quieter than the others, lined with designers' and craft shops.", "img": "img/grandcerf.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Passage_du_Grand_Cerf.jpg", "cr": "Photo: David Pendery, CC BY-SA 4.0, Wikimedia Commons"}, "bouquinistes": {"d": "The green boxes along the Seine quais, a bookselling tradition since the 16th century: old books, prints, posters and postcards. Each seller opens when they like, and fewer do in winter.", "img": "img/bouquinistes.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Bouquinistes_in_Paris_(22890464511).jpg", "cr": "Photo: Ninara from Helsinki, Finland, CC BY 2.0, Wikimedia Commons"}, "shakespeare": {"d": "The English-language bookshop facing Notre-Dame, opened by George Whitman in 1951 in the spirit of Sylvia Beach's original: crooked shelves, reading nooks, a piano upstairs.", "img": "img/shakespeare.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Shakespeare_and_Company_bookstore,_Paris_13_August_2013.jpg", "cr": "Photo: Shadowgate from Novara, ITALY, CC BY 2.0, Wikimedia Commons"}, "montecristo": {"d": "A bookshop on rue de l'Odéon, the street where Sylvia Beach's original Shakespeare and Company stood, at no. 12, from 1921 to 1941.", "img": "img/montecristo.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Paris_rue_de_l_odeon1.jpg", "cr": "Photo: Ralf.treinen, CC BY-SA 3.0, Wikimedia Commons", "ill": "Rue de l'Odéon"}, "montagut": {"d": "Marin Montagut's shop of objects made in Paris: hand-painted porcelain, glassware and souvenirs in the style of an old curiosity cabinet.", "img": "img/montagut.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Croisement_rue_de_M%C3%A9zi%C3%A8re_rue_Madame,_Paris_6e.jpg", "cr": "Photo: Celette, CC BY-SA 4.0, Wikimedia Commons", "ill": "Rue Madame"}, "vedettes": {"d": "An hour on the Seine from the tip of the Île de la Cité, below the Pont Neuf: Notre-Dame, the Louvre and the Eiffel Tower lit up, seen from the water.", "img": "img/vedettes.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Le_Vert_galant.jpg", "cr": "Photo: Inocybe - Piero d'Houin, CC BY-SA 3.0, Wikimedia Commons", "ill": "The Pont Neuf and the tip of the Île de la Cité"}, "procope": {"d": "Opened in 1686, the oldest café in Paris: Voltaire, Rousseau, Benjamin Franklin and the leaders of the Revolution met here. Classic French cooking in 18th-century rooms.", "img": "img/procope.jpg", "cu": "https://commons.wikimedia.org/wiki/File:Le_Procope_1,_Paris_2010.jpg", "cr": "Photo: Jean-Marie Hullot from France, CC BY-SA 2.0, Wikimedia Commons"}};
+const sheet=document.createElement('div');sheet.className='sheet';sheet.hidden=true;
+sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','pt');
+document.body.appendChild(sheet);
+let cur=-1,tx=null;
+function openStop(i){
+const st=D[k()];if(i<0||i>=st.length)return;
+cur=i;sel=i;render();
+const p=st[i],inf=INFO[ID[p.n]]||{},col=COL[day];
+const n=p.f?`background:${col};color:#fff`:`border:2px solid ${col};color:${col}`;
+const chip=p.c?`<span class="chip ${p.f?'fix':'flex'}">${esc(p.c)}</span>`:'';
+const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
+sheet.innerHTML=`<div class="pop"><div class="ph">${inf.img?`<img src="${inf.img}" alt="${esc(p.n)}">`:''}<button class="x" type="button" aria-label="Close">×</button></div>
+<div class="pb"><div class="pm"><span class="num" style="${n}">${i+1}</span><span>${esc(LABEL[day])} · ${esc(p.t)}</span>${chip}</div>
+<h3 class="pt" id="pt">${esc(p.n)}</h3>${inf.d?`<p class="pd">${esc(inf.d)}</p>`:''}${p.note?`<p class="pn"><b>Plan</b>${esc(p.note)}</p>`:''}
+<a class="maps" href="${url}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+<div class="pnav"><button type="button" data-go="-1"${i?'':' disabled'}>‹ Previous</button><span>${i+1} of ${st.length}</span><button type="button" data-go="1"${i<st.length-1?'':' disabled'}>Next ›</button></div>
+${inf.cr?`<p class="pc">${inf.ill?esc(inf.ill)+'. ':''}<a href="${inf.cu}" target="_blank" rel="noopener">${esc(inf.cr)}</a></p>`:''}</div></div>`;
+if(sheet.hidden){sheet.hidden=false;document.documentElement.style.overflow='hidden';}
+sheet.querySelector('.pop').scrollTop=0;sheet.querySelector('.x').focus({preventScroll:true});
+[i-1,i+1].forEach(j=>{const q=st[j],f=q&&INFO[ID[q.n]];if(f&&f.img)new Image().src=f.img;});}
+function closeStop(){if(sheet.hidden)return;sheet.hidden=true;document.documentElement.style.overflow='';cur=-1;
+const r=document.querySelector(`.row[data-i="${sel}"]`);if(r){r.scrollIntoView({block:'nearest'});r.focus({preventScroll:true});}}
+sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('.x')){closeStop();return;}const g=e.target.closest('[data-go]');if(g)openStop(cur+(+g.dataset.go));});
+document.addEventListener('keydown',e=>{if(sheet.hidden)return;
+if(e.key==='Escape'){e.preventDefault();closeStop();}
+else if(e.key==='ArrowRight')openStop(cur+1);
+else if(e.key==='ArrowLeft')openStop(cur-1);
+else if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button:not([disabled]),a[href]')];if(!f.length)return;const a=f[0],z=f[f.length-1];
+if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+sheet.addEventListener('touchstart',e=>{tx=e.target.closest('.ph')&&!e.target.closest('button')?e.touches[0].clientX:null;},{passive:true});
+sheet.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)openStop(cur+(dx<0?1:-1));});
+let day='24',sel=-1;
+const k=()=>day;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const n in a)e.setAttribute(n,a[n]);(p||svg).appendChild(e);return e;}
+function box(st){const xs=st.map(s=>X(s.o)),ys=st.map(s=>Y(s.a));if(day==='23'){xs.push(X(HOTEL[1]));ys.push(Y(HOTEL[0]));}
+let x0=Math.min(...xs)-40,x1=Math.max(...xs)+40,y0=Math.min(...ys)-40,y1=Math.max(...ys)+40,w=Math.max(x1-x0,300),h=Math.max(y1-y0,225);
+const cx=(x0+x1)/2,cy=(y0+y1)/2;if(w/h>4/3)h=w*3/4;else w=h*4/3;return[cx-w/2,cy-h/2,w,h];}
+function drawMap(){
+const st=D[k()],col=COL[day],b=box(st);svg.setAttribute('viewBox',b.map(v=>v.toFixed(1)).join(' '));
+const s=b[2]/(svg.getBoundingClientRect().width||680);
+while(svg.firstChild)svg.removeChild(svg.firstChild);
+SEINE.forEach(r=>el('polyline',{points:r.map(p=>X(p[1]).toFixed(1)+','+Y(p[0]).toFixed(1)).join(' '),fill:'none',stroke:'var(--seine)','stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round'}));
+AREAS.forEach(a=>{const t=el('text',{x:a[1],y:a[2],'font-size':12*s,fill:'var(--mute)',stroke:'var(--card)','stroke-width':3*s,'paint-order':'stroke','font-family':'Inter,system-ui,sans-serif'});t.textContent=a[0];});
+const ex=X(2.2945),ey=Y(48.85826);const tw=el('polygon',{points:`${ex},${ey-12*s} ${ex-8*s},${ey+7*s} ${ex+8*s},${ey+7*s}`,fill:'none',stroke:'var(--mute)','stroke-width':1.5*s});el('title',{},tw).textContent='Eiffel Tower';
+['23','24','25','26'].filter(d=>d!==day).forEach(d=>D[d].forEach(p=>el('circle',{cx:X(p.o),cy:Y(p.a),r:3.5*s,fill:COL[d],opacity:0.35})));
+const hx=X(HOTEL[1]),hy=Y(HOTEL[0]);el('rect',{x:hx-6*s,y:hy-6*s,width:12*s,height:12*s,rx:2*s,fill:'var(--ink)'});const ht=el('text',{x:hx+10*s,y:hy+4*s,'font-size':12*s,fill:'var(--ink)','font-family':'Inter,system-ui,sans-serif'});ht.textContent='Hotel';
+st.forEach((p,i)=>{if(!i)return;const q=st[i-1];el('line',{x1:X(q.o),y1:Y(q.a),x2:X(p.o),y2:Y(p.a),stroke:col,'stroke-width':2.5*s,'stroke-linecap':'round','stroke-dasharray':p.m?`${5*s} ${4*s}`:'none',opacity:0.85});});
+st.forEach((p,i)=>{const g=el('g',{style:'cursor:pointer'});const x=X(p.o),y=Y(p.a);
+if(i===sel)el('circle',{cx:x,cy:y,r:15*s,fill:'none',stroke:'var(--ink)','stroke-width':2*s},g);
+el('circle',{cx:x,cy:y,r:11*s,fill:p.f?col:'var(--card)',stroke:col,'stroke-width':2*s},g);
+const t=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':12*s,'font-weight':600,fill:p.f?'#fff':col,'font-family':'Inter,system-ui,sans-serif'},g);t.textContent=i+1;
+el('title',{},g).textContent=p.t+'  '+p.n;g.addEventListener('click',()=>pick(i,true));});}
+function drawList(){
+const st=D[k()],col=COL[day];
+document.getElementById('list').innerHTML=st.map((p,i)=>{const n=p.f?`background:${col};color:#fff`:`border:2px solid ${col};color:${col}`;
+const chip=p.c?`<span class="chip ${p.f?'fix':'flex'}">${esc(p.c)}</span>`:'';
+const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
+return `<div class="row${i===sel?' on':''}" data-i="${i}" tabindex="0"><div class="num" style="${n}">${i+1}</div><div class="time">${esc(p.t)}</div><div><span class="name">${esc(p.n)}</span>${chip}${p.note?`<div class="note">${esc(p.note)}</div>`:''}<a class="maps" href="${esc(url)}" target="_blank" rel="noopener">Open in Maps ↗</a></div></div>`;}).join('');
+const m=MET[k()],pins=st.filter(p=>p.f).length;
+document.getElementById('stats').innerHTML=[[m[0],'walking'],[m[1],'the day'],[pins+' of '+st.length,'fixed']].map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');}
+function controls(){
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.d===day));
+}
+function render(){controls();drawMap();drawList();}
+function pick(i){openStop(i);}
+Object.keys(LABEL).forEach(d=>{const b=document.createElement('button');b.textContent=LABEL[d];b.dataset.d=d;b.addEventListener('click',()=>{day=d;sel=-1;location.hash=HASH[d];render();});document.getElementById('tabs').appendChild(b);});
+document.getElementById('list').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('.row');if(r)pick(+r.dataset.i,false);});
+document.getElementById('list').addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+r.dataset.i,false);}});
+function fromHash(){const h=location.hash.slice(1);const d=Object.keys(HASH).find(x=>HASH[x]===h);if(d){day=d;sel=-1;}}
+window.addEventListener('hashchange',()=>{closeStop();fromHash();render();});
+fromHash();render();
+const ro=new ResizeObserver(()=>drawMap());ro.observe(svg);
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body>
+</html>
